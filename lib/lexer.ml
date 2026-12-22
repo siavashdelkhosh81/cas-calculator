@@ -93,12 +93,12 @@ let tokenize (input : string) : token list =
       | ',' -> scan (position + 1) (COMMA :: tokens_so_far)
       | ')' -> scan (position + 1) (RPAREN :: tokens_so_far)
       | '(' -> scan (position + 1) (LPAREN :: tokens_so_far)
-      | c when Char.is_digit c || Char.equal c '.' -> read_number ~start_position:position ~tokens_so_far:tokens_so_far
-      | c when Char.is_alpha c -> read_identifier ~start_position:position ~tokens_so_far:tokens_so_far
+      | c when Char.is_digit c || Char.equal c '.' -> read_number ~start_position:position ~tokens_so_far
+      | c when Char.is_alpha c -> read_identifier ~start_position:position ~tokens_so_far
       | _ -> raise (Calc_error.Calc_error (Invalid_char character))
 
   (* Grab a run of digits (and one dot) as a single number token. *)
-  and read_number ~(start_position:int) ~(tokens_so_far: token list) =
+  and read_number ~(start_position : int) ~(tokens_so_far : token list) =
     let end_position = ref start_position in
     while
       !end_position < length
@@ -139,7 +139,7 @@ let tokenize (input : string) : token list =
 
   (* Grab a run of letters (digits allowed after the first letter, so names
      like log2 and log10 work) as a single identifier token. *)
-  and read_identifier ~(start_position: int) ~(tokens_so_far: token list) =
+  and read_identifier ~(start_position : int) ~(tokens_so_far : token list) =
     let end_position = ref start_position in
 
     while !end_position < length && Char.is_alphanum input.[!end_position] do
