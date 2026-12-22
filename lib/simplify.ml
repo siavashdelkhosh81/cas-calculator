@@ -12,26 +12,24 @@ type sexpr =
   | SPow of sexpr * sexpr
   | SFunc of string * sexpr
 
-
-let rec to_sxpr (expr: expr) : sexpr =
+let rec to_sexpr (expr : expr) : sexpr =
   match expr with
   | Num number -> SNum number
   | Var variable -> SVar variable
-  | Add (left, right) -> SSum [to_sxpr left; to_sxpr right]
-  | Mul (left, right) -> SProd [to_sxpr left; to_sxpr right]
-  | Expo (left, right) -> SPow (to_sxpr left, to_sxpr right)
-  | Func (name, expr) -> SFunc (name, to_sxpr expr)
+  | Add (left, right) -> SSum [to_sexpr left; to_sexpr right]
+  | Mul (left, right) -> SProd [to_sexpr left; to_sexpr right]
+  | Expo (left, right) -> SPow (to_sexpr left, to_sexpr right)
+  | Func (name, expr) -> SFunc (name, to_sexpr expr)
   | Sub (left, right) ->
-    SSum [to_sxpr left; SProd[SNum (Q.of_int(-1)); to_sxpr right]]
+    SSum [to_sexpr left; SProd [SNum (Q.of_int (-1)); to_sexpr right]]
   | Div (numerator, denominator) ->
-    SProd [to_sxpr numerator; SProd[SPow(to_sxpr denominator, SNum (Q.of_int (-1)))]]
+    SProd [to_sexpr numerator; SProd [SPow (to_sexpr denominator, SNum (Q.of_int (-1)))]]
   | Neg inner ->
-    SProd [SNum (Q.of_int(-1)); to_sxpr inner]
+    SProd [SNum (Q.of_int (-1)); to_sexpr inner]
   (* A diff node is resolved right here, so simplifying an expression also
      computes any derivatives it contains (innermost first, via Diff.diff's
      own recursion). *)
-  | Diff (body, v) -> to_sxpr (Diff.diff body v)
-
+  | Diff (body, v) -> to_sexpr (Diff.diff body v)
 
 (* Canonical total order: constants first, then variables, then by node kind,
    then recursively by children. The exact choice matters less than using the
@@ -308,8 +306,8 @@ and from_sum (terms : sexpr list) : expr =
           let part, negated = split term in
           if negated then Sub (acc, part) else Add (acc, part))
 
-let simplify (expression: expr) : expr =
-  from_sexpr (run_to_fixpoint (to_sxpr expression))
+let simplify (expression : expr) : expr =
+  from_sexpr (run_to_fixpoint (to_sexpr expression))
 
 (* --- Expansion --------------------------------------------------------- *)
 
@@ -360,4 +358,4 @@ let rec expand_sexpr (tree : sexpr) : sexpr =
       | _ -> SPow (base, expo))
 
 let expand (expression : expr) : expr =
-  from_sexpr (run_to_fixpoint (expand_sexpr (to_sxpr expression)))
+  from_sexpr (run_to_fixpoint (expand_sexpr (to_sexpr expression)))
