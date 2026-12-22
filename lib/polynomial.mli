@@ -1,5 +1,5 @@
 (** Dense univariate polynomials with exact rational coefficients — the
-    workhorse behind [factor] and later CAS features. *)
+    workhorse behind {!Factor} and {!Solve}. *)
 
 (** Index [i] holds the coefficient of x^i. Always normalized: no trailing
     zeros, and the zero polynomial is the empty array. *)

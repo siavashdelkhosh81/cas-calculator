@@ -77,7 +77,7 @@ its arguments may use the others.
 
 ## Interactive REPL
 
-Running `calculator` with no input starts an interactive REPL. It supports
+Running `calculator` with no arguments starts an interactive REPL. It supports
 everything above, plus variable bindings that persist across lines:
 
     let x = 5

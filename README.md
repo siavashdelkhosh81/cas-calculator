@@ -129,7 +129,7 @@ The system follows a classic compiler front-end pipeline:
 
 ## Development
 
-The architecture is deliberately modular. Each stage exposes a strict `.mli` interface, meaning you can iterate on the parser without affecting the lexer, or enhance the evaluation engine without disturbing the AST structure.
+The architecture is deliberately modular. Most modules expose a strict `.mli` interface (`ast.ml` and `lexer.ml` are the exceptions), meaning you can iterate on the parser without affecting the lexer, or enhance the evaluation engine without disturbing the AST structure.
 
 ```bash
 dune build            # Compile the project
